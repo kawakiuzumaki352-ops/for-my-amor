@@ -30,7 +30,20 @@
   .eyebrow { letter-spacing:.28em; text-transform:uppercase; font:11px Arial,sans-serif; color:#d9b8ff; }
   h1 { font-size:clamp(38px,9vw,66px); font-weight:normal; margin:14px 0 8px; text-shadow:0 0 25px #a45bdf; }
   .sub { color:#e8d9f8; font:14px Arial,sans-serif; letter-spacing:.08em; }
-  .heart-big { font-size:55px; margin:24px 0; display:inline-block; animation:pulse 1.7s infinite; filter:drop-shadow(0 0 18px #d58aff); }
+  .heart-big.character {
+  width: 170px;
+  max-width: 45vw;
+  height: auto;
+  display: block;
+  margin: 18px auto 0;
+  filter: drop-shadow(0 0 15px #bd82ff);
+  animation: characterFloat 3s ease-in-out infinite;
+}
+
+@keyframes characterFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+} { font-size:55px; margin:24px 0; display:inline-block; animation:pulse 1.7s infinite; filter:drop-shadow(0 0 18px #d58aff); }
   @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.16)} }
   button {
     border:1px solid #d9b8ff; color:white; cursor:pointer; border-radius:999px;
@@ -62,7 +75,8 @@
   <div class="eyebrow">a little something for you</div>
   <h1>For my Amor</h1>
   <div class="sub">Awa, this little universe is yours. 💜</div>
-  <div class="heart-big">♥</div>
+ <img src="butters-purple.png" class="character" alt="A cute little surprise"> 
+ <div class="heart-big">♥</div>
   <div><button id="openBtn" type="button">Open your letter ✨</button></div>
   <div class="hint">A tiny surprise, made just for you</div>
   <section class="letter" id="letter" aria-live="polite">
